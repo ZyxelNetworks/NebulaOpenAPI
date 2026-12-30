@@ -17,12 +17,20 @@ Welcome to **NEBULA CLI**, the official command-line interface for interacting w
 
 ### 1. Download the Compressed Binary
 1. Go to the [Nebula CLI Releases Page](https://github.com/ZyxelNetworks/NebulaOpenAPI/releases/latest).
-2. Download the compressed archive for Windows x64: `nebula-cli-x64.zip`.
-### 2. Verify File Integrity (Optional)
-To ensure your download has not been corrupted or tampered with, you can check its SHA-256 hash in PowerShell:
+2. Download the compressed archive for your OS. For example, on Windows x64, use `nebula-cli-windows-x64.zip`.
+### 2. Verify Download Integrity
+To verify that your download is complete and has not been altered, check its SHA-256 hash before extracting or running it.
+#### Windows (PowerShell)
+
 ```powershell
-Get-FileHash -Path "nebula-cli-x64.zip" -Algorithm SHA256
+Get-FileHash -Path "nebula-cli-windows-x64.zip" -Algorithm SHA256
 ```
+
+#### Linux / macOS
+```bash
+sha256sum nebula-cli-linux-x64.zip
+```
+
 Compare the resulting hash against the value published in the release notes. Extract the executable once verified and place it in a directory included in your system's `PATH`.
 
 ### 3. Obtain Your API Key
@@ -37,6 +45,7 @@ rundll32 sysdm.cpl,EditEnvironmentVariables
 ```
 
 Alternatively, configure it via your active terminal session:
+
 **PowerShell:**
 ```powershell
 $env:NEBULA_API_KEY="your_api_key_here"
@@ -45,6 +54,11 @@ $env:NEBULA_API_KEY="your_api_key_here"
 **Command Prompt (CMD):**
 ```cmd
 set NEBULA_API_KEY=your_api_key_here
+```
+
+**Command Prompt (bash):**
+```bash
+export NEBULA_API_KEY=your_api_key_here
 ```
 
 ---
